@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef } from "react";
-import { PlazaScene } from "@/components/plaza/PlazaScene";
+import { PlazaForeground, PlazaScene } from "@/components/plaza/PlazaScene";
 import { FIRST_PAINT } from "@/components/plaza/sceneLayers";
 import { Character, SKINS } from "@/components/plaza/Character";
 import { useCrowd } from "@/components/plaza/useCrowd";
@@ -106,6 +106,8 @@ function Index() {
             />
           ))}
         </div>
+        {/* Foreground layer: dunes and grass in front of the characters */}
+        <PlazaForeground />
       </div>
       <div id="ui-layer" className="pointer-events-none absolute inset-0">
         <h1 className="elissa-name absolute left-[4%] top-[2.5%]">Elissa</h1>

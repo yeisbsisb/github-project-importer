@@ -65,10 +65,17 @@ function FloorLines({
 
 // One stage per orientation, built from separate layers. The stage is the centre bay of the plaza;
 // a mirrored bay on each side (structure and fixtures only) widens it into the full world.
-function Stage({ orientation }: { orientation: Orientation }): ReactElement {
-  const scene = SCENES[orientation];
-  const wings = scene.layers.filter((l) => l.wings === true);
-  const floor = scene.layers.find((l) => l.id === "floor");
+// `front` picks the layers drawn in front of the characters instead of the ones behind them.
+function Stage({
+  orientation,
+  front,
+}: {
+  orientation: Orientation;
+  front: boolean;
+}): ReactElement {
+  const layers = SCENES[orientation].layers.filter((l) => (l.front === true) === front);
+  const wings = layers.filter((l) => l.wings === true);
+  const floor = layers.find((l) => l.id === "floor");
   const lines = floor === undefined ? null : <FloorLines orientation={orientation} floor={floor} />;
   const show = orientation === "portrait" ? "hidden portrait:block" : "block portrait:hidden";
   return (
@@ -82,7 +89,7 @@ function Stage({ orientation }: { orientation: Orientation }): ReactElement {
         {lines}
       </div>
       <div className="plaza-bay" data-bay="centre">
-        <Layers layers={scene.layers} />
+        <Layers layers={layers} />
       </div>
     </div>
   );
@@ -91,8 +98,18 @@ function Stage({ orientation }: { orientation: Orientation }): ReactElement {
 export function PlazaScene(): ReactElement {
   return (
     <div id="scene-layer" role="img" aria-label="Fan plaza" className="absolute inset-0">
-      <Stage orientation="landscape" />
-      <Stage orientation="portrait" />
+      <Stage orientation="landscape" front={false} />
+      <Stage orientation="portrait" front={false} />
+    </div>
+  );
+}
+
+// Foreground props (dunes, grass) drawn over the characters so the plaza has depth.
+export function PlazaForeground(): ReactElement {
+  return (
+    <div id="foreground-layer" aria-hidden="true" className="plaza-foreground absolute inset-0">
+      <Stage orientation="landscape" front />
+      <Stage orientation="portrait" front />
     </div>
   );
 }
