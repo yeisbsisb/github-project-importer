@@ -45,6 +45,11 @@ import portrait_pearl_1 from "@/assets/plaza/portrait/pearl-1.webp";
 import portrait_pearl_2 from "@/assets/plaza/portrait/pearl-2.webp";
 import portrait_pearl_3 from "@/assets/plaza/portrait/pearl-3.webp";
 import portrait_pearl_4 from "@/assets/plaza/portrait/pearl-4.webp";
+import photo_2009 from "@/assets/plaza/gallery/elissa-photo-2009.webp.asset.json";
+import photo_2012 from "@/assets/plaza/gallery/elissa-photo-2012.webp.asset.json";
+import photo_2019 from "@/assets/plaza/gallery/elissa-photo-2019.webp.asset.json";
+import photo_stage from "@/assets/plaza/gallery/elissa-photo-stage.webp.asset.json";
+import gallery_sign from "@/assets/plaza/gallery/gallery-sign.webp.asset.json";
 
 export type SceneLayer = {
   id: string;
@@ -58,6 +63,8 @@ export type SceneLayer = {
   ph: number;
   /** Also drawn, mirrored, in the two side bays that widen the plaza (structure and fixtures only). */
   wings?: true;
+  /** Drawn only in that side bay, not mirrored; x is measured from the bay's left edge as seen on screen. */
+  bay?: "left" | "right";
 };
 
 /** Extra night sky above the stage, in % of the stage height. */
@@ -313,6 +320,62 @@ export const SCENES: Record<Orientation, Scene> = {
         ph: 194,
         wings: true,
       },
+      // Real photos of Elissa: wall picture in the left bay, gallery corner in the right bay
+      {
+        id: "photo-2009",
+        src: photo_2009.url,
+        x: 41.0000,
+        y: 22.6000,
+        w: 6.4000,
+        h: 15.0041,
+        pw: 648,
+        ph: 848,
+        bay: "right",
+      },
+      {
+        id: "photo-2012",
+        src: photo_2012.url,
+        x: 47.8000,
+        y: 22.6000,
+        w: 6.4000,
+        h: 15.0041,
+        pw: 648,
+        ph: 848,
+        bay: "right",
+      },
+      {
+        id: "photo-2019",
+        src: photo_2019.url,
+        x: 54.6000,
+        y: 22.6000,
+        w: 6.4000,
+        h: 15.0041,
+        pw: 648,
+        ph: 848,
+        bay: "right",
+      },
+      {
+        id: "gallery-sign",
+        src: gallery_sign.url,
+        x: 45.0000,
+        y: 38.3543,
+        w: 12.0000,
+        h: 4.1980,
+        pw: 932,
+        ph: 182,
+        bay: "right",
+      },
+      {
+        id: "photo-stage",
+        src: photo_stage.url,
+        x: 43.0000,
+        y: 22.6000,
+        w: 16.0000,
+        h: 20.0237,
+        pw: 1128,
+        ph: 788,
+        bay: "left",
+      },
     ],
   },
   portrait: {
@@ -541,6 +604,62 @@ export const SCENES: Record<Orientation, Scene> = {
         pw: 136,
         ph: 134,
         wings: true,
+      },
+      // Real photos of Elissa: wall picture in the left bay, gallery corner in the right bay
+      {
+        id: "photo-2009",
+        src: photo_2009.url,
+        x: 40.8000,
+        y: 14.1000,
+        w: 6.6000,
+        h: 4.8207,
+        pw: 648,
+        ph: 848,
+        bay: "right",
+      },
+      {
+        id: "photo-2012",
+        src: photo_2012.url,
+        x: 47.8000,
+        y: 14.1000,
+        w: 6.6000,
+        h: 4.8207,
+        pw: 648,
+        ph: 848,
+        bay: "right",
+      },
+      {
+        id: "photo-2019",
+        src: photo_2019.url,
+        x: 54.8000,
+        y: 14.1000,
+        w: 6.6000,
+        h: 4.8207,
+        pw: 648,
+        ph: 848,
+        bay: "right",
+      },
+      {
+        id: "gallery-sign",
+        src: gallery_sign.url,
+        x: 44.6000,
+        y: 19.1617,
+        w: 13.0000,
+        h: 1.4169,
+        pw: 932,
+        ph: 182,
+        bay: "right",
+      },
+      {
+        id: "photo-stage",
+        src: photo_stage.url,
+        x: 42.6000,
+        y: 14.1000,
+        w: 17.0000,
+        h: 6.6284,
+        pw: 1128,
+        ph: 788,
+        bay: "left",
       },
     ],
   },
