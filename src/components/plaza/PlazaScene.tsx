@@ -17,14 +17,8 @@ function Layers({ layers }: { layers: Array<SceneLayer> }): ReactElement {
           decoding="async"
           width={l.pw}
           height={l.ph}
-          className={`plaza-layer ${l.id === "stars" ? "plaza-stars" : ""} ${l.bay === undefined ? "" : "plaza-unmirror"}`}
-          style={{
-            // A side bay is mirrored, so a layer made for it is placed from the other edge and flipped back.
-            left: `${l.bay === undefined ? l.x : 100 - l.x - l.w}%`,
-            top: `${l.y}%`,
-            width: `${l.w}%`,
-            height: `${l.h}%`,
-          }}
+          className={`plaza-layer ${l.id === "stars" ? "plaza-stars" : ""}`}
+          style={{ left: `${l.x}%`, top: `${l.y}%`, width: `${l.w}%`, height: `${l.h}%` }}
         />
       ))}
     </>
@@ -73,23 +67,22 @@ function FloorLines({
 // a mirrored bay on each side (structure and fixtures only) widens it into the full world.
 function Stage({ orientation }: { orientation: Orientation }): ReactElement {
   const scene = SCENES[orientation];
-  const inBay = (bay: SceneLayer["bay"]): Array<SceneLayer> =>
-    scene.layers.filter((l) => (bay === undefined ? l.bay === undefined : l.wings === true || l.bay === bay));
+  const wings = scene.layers.filter((l) => l.wings === true);
   const floor = scene.layers.find((l) => l.id === "floor");
   const lines = floor === undefined ? null : <FloorLines orientation={orientation} floor={floor} />;
   const show = orientation === "portrait" ? "hidden portrait:block" : "block portrait:hidden";
   return (
     <div className={`plaza-stage ${show}`} data-orientation={orientation}>
       <div className="plaza-bay plaza-bay-left" data-bay="left">
-        <Layers layers={inBay("left")} />
+        <Layers layers={wings} />
         {lines}
       </div>
       <div className="plaza-bay plaza-bay-right" data-bay="right">
-        <Layers layers={inBay("right")} />
+        <Layers layers={wings} />
         {lines}
       </div>
       <div className="plaza-bay" data-bay="centre">
-        <Layers layers={inBay(undefined)} />
+        <Layers layers={scene.layers} />
       </div>
     </div>
   );

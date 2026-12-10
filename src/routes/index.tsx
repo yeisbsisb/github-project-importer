@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef } from "react";
 import { PlazaScene } from "@/components/plaza/PlazaScene";
 import { FIRST_PAINT } from "@/components/plaza/sceneLayers";
@@ -109,18 +109,6 @@ function Index() {
       </div>
       <div id="ui-layer" className="pointer-events-none absolute inset-0">
         <h1 className="elissa-name absolute left-[4%] top-[2.5%]">Elissa</h1>
-        <Link
-          to="/credits"
-          className="pointer-events-auto absolute right-[4%] top-[3%] rounded-full border border-white/15 bg-black/45 px-3 py-1.5 text-xs text-white/85 backdrop-blur-md hover:bg-black/60"
-          onPointerDown={(e) => {
-            e.stopPropagation();
-          }}
-          onClick={(e) => {
-            e.stopPropagation();
-          }}
-        >
-          مصادر الصور
-        </Link>
         <div
           role="toolbar"
           aria-label="الحركات"

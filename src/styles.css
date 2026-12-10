@@ -211,8 +211,6 @@
 .plaza-stars { animation: plaza-twinkle 5s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .plaza-stars { animation: none; } }
 .plaza-layer { position: absolute; max-width: none; user-select: none; pointer-events: none; }
-/* A layer made for one side bay: flipped back so photos and writing read the right way round */
-.plaza-unmirror { transform: scaleX(-1); }
 
 /* Emotes: arms pivot at the shoulders. Heads stay attached to the torso: their
    full-canvas cutouts include the neck/collar, so independent transforms tear the seam. */
