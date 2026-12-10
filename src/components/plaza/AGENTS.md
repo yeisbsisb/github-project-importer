@@ -1,0 +1,2 @@
+- Emotes: list in emotes.ts; each is a `plaza-emote-<id>` rig class (keyframes in src/styles.css) plus a floating icon, played on "me" from the HUD bar, ended by walking or its duration (useCrowd.ts). Why: one place to add an emote, same rig for every skin.
+- Faces: each skin ships face-<emote>.webp (same canvas as head.webp) listed under `faces` in characterParts.ts; Character swaps the head for it while the emote plays. Why: the user wants real facial expressions per emote; a new emote needs a face for every skin.

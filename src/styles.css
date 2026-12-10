@@ -154,3 +154,101 @@
     color: var(--color-foreground);
   }
 }
+
+/* Plaza character animations: cutout rig (torso + legs) driven by CSS */
+@keyframes plaza-breathe { 0%,100% { transform: translateY(0) rotate(-0.6deg) scaleY(1); } 50% { transform: translateY(-0.6%) rotate(0.6deg) scaleY(1.012); } }
+@keyframes plaza-sway { 0%,100% { transform: translateX(-0.6%); } 50% { transform: translateX(0.6%); } }
+@keyframes plaza-bob { 0%,50%,100% { transform: translateY(0); } 25%,75% { transform: translateY(-3%); } }
+@keyframes plaza-torso-walk { 0%,50%,100% { transform: rotate(2deg); } 25%,75% { transform: rotate(-1deg) translateY(-1%); } }
+@keyframes plaza-step-l { 0%,100% { transform: rotate(14deg); } 50% { transform: rotate(-14deg); } }
+@keyframes plaza-step-r { 0%,100% { transform: rotate(-14deg); } 50% { transform: rotate(14deg); } }
+@keyframes plaza-wave { 0%,100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+@keyframes plaza-ring { 0%,100% { opacity: 0.6; } 50% { opacity: 1; } }
+.plaza-idle { animation: plaza-sway 4s ease-in-out infinite; }
+.plaza-idle .plaza-torso { animation: plaza-breathe 3s ease-in-out infinite; animation-delay: inherit; }
+.plaza-walk { animation: plaza-bob 0.5s linear infinite; }
+.plaza-walk .plaza-torso { animation: plaza-torso-walk 0.5s ease-in-out infinite; }
+.plaza-walk .plaza-leg-l { animation: plaza-step-l 0.5s ease-in-out infinite; }
+.plaza-walk .plaza-leg-r { animation: plaza-step-r 0.5s ease-in-out infinite; }
+.plaza-wave .plaza-torso { animation: plaza-wave 0.9s ease-in-out infinite; }
+.plaza-ring { border: 3px solid var(--plaza-glow); box-shadow: 0 0 12px var(--plaza-glow); animation: plaza-ring 1.5s ease-in-out infinite; }
+:root { --plaza-glow: oklch(0.72 0.17 255); }
+
+/* Elissa identity: champagne gold title over the night sky */
+:root { --elissa-gold: oklch(0.86 0.12 85); --elissa-gold-deep: oklch(0.68 0.13 70); --elissa-glow: oklch(0.9 0.1 85 / 0.55);
+  }
+@keyframes elissa-shimmer { 0%,100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+.elissa-name { font-family: "Cinzel Decorative", serif; font-weight: 700; line-height: 1; white-space: nowrap;
+  font-size: clamp(1.5rem, 6vmin, 3.25rem); letter-spacing: 0.06em;
+  background: linear-gradient(100deg, var(--elissa-gold-deep), var(--elissa-gold), oklch(0.97 0.04 90), var(--elissa-gold), var(--elissa-gold-deep));
+  background-size: 220% 100%; background-clip: text; color: transparent;
+  filter: drop-shadow(0 2px 6px oklch(0.15 0.05 300 / 0.8)) drop-shadow(0 0 12px var(--elissa-glow)); animation: elissa-shimmer 6s ease-in-out infinite; }
+/* Gold floor lines drawn across the empty floor of the side bays, matching the painted ones */
+.plaza-floor-lines path { fill: none; stroke-linecap: butt; }
+.plaza-floor-line { stroke: #cda267; }
+.plaza-floor-line-light { stroke: #ecd3a6; stroke-width: 1.5; }
+.plaza-floor-line-shade { stroke: #a9803f; stroke-width: 1.5; opacity: 0.7; }
+@media (prefers-reduced-motion: reduce) { .elissa-name { animation: none; } }
+
+/* Layered plaza world. The stage (centre bay) is as big as it needs to be to cover the screen, like object-cover,
+   so nothing is zoomed; the world around it (side bays, upper sky) is bigger than the screen and #camera slides it.
+   The ratios are the stage sizes in src/components/plaza/sceneLayers.ts. */
+.plaza-root {
+  container-type: size;
+  --plaza-ratio: calc(2560 / 1429);
+  --plaza-sw: max(100cqw, calc(100cqh * var(--plaza-ratio)));
+  --plaza-sh: max(100cqh, calc(100cqw / var(--plaza-ratio)));
+  /* Backdrop seen around the world when the user zooms far out: night sky above, marble below. */
+  background: linear-gradient(rgb(16 25 61) 50%, rgb(207 173 161) 50%);
+}
+@media (orientation: portrait) { .plaza-root { --plaza-ratio: calc(1440 / 2580); background: linear-gradient(rgb(14 23 62) 50%, rgb(178 146 174) 50%); } }
+.plaza-world { position: absolute; left: 0; top: 0; width: var(--plaza-sw); height: var(--plaza-sh); transform-origin: 0 0; will-change: transform; }
+.plaza-stage, .plaza-bay { position: absolute; inset: 0; }
+/* Side bays mirror the centre bay; 1px overlap hides the seam */
+.plaza-bay-left { transform: translateX(calc(-100% + 1px)) scaleX(-1); }
+.plaza-bay-right { transform: translateX(calc(100% - 1px)) scaleX(-1); }
+@keyframes plaza-twinkle { 0%,100% { opacity: 1; } 50% { opacity: 0.6; } }
+.plaza-stars { animation: plaza-twinkle 5s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .plaza-stars { animation: none; } }
+.plaza-layer { position: absolute; max-width: none; user-select: none; pointer-events: none; }
+
+/* Emotes: arms pivot at the shoulders. Heads stay attached to the torso: their
+   full-canvas cutouts include the neck/collar, so independent transforms tear the seam. */
+.plaza-arm-l { transform-origin: 17% 45%; }
+.plaza-arm-r { transform-origin: 85% 45%; }
+@keyframes emote-wave-arm { 0%,100% { transform: rotate(-165deg); } 50% { transform: rotate(-110deg); } }
+@keyframes emote-wave-body { 0%,100% { transform: rotate(0); } 25% { transform: rotate(-5deg); } 75% { transform: rotate(4deg); } }
+@keyframes emote-heart-l { 0% { transform: rotate(0); } 25%,85% { transform: rotate(-140deg); } 100% { transform: rotate(0); } }
+@keyframes emote-heart-r { 0% { transform: rotate(0); } 25%,85% { transform: rotate(140deg); } 100% { transform: rotate(0); } }
+@keyframes emote-heart-body { 0%,100% { transform: scale(1); } 30%,50%,70% { transform: scale(1.05) translateY(-2%); } 40%,60%,80% { transform: scale(1); } }
+@keyframes emote-laugh { 0%,100% { transform: rotate(0); } 15%,35%,55%,75% { transform: rotate(28deg) translateY(4%); } 25%,45%,65%,85% { transform: rotate(16deg); } }
+@keyframes emote-laugh-l { 0%,100% { transform: rotate(0); } 15%,85% { transform: rotate(-80deg); } 50% { transform: rotate(-60deg); } }
+@keyframes emote-laugh-r { 0%,100% { transform: rotate(0); } 15%,85% { transform: rotate(80deg); } 50% { transform: rotate(60deg); } }
+@keyframes emote-jump { 0%,100% { transform: translateY(0) scale(1); } 6% { transform: translateY(2%) scale(1.04, 0.94); } 16% { transform: translateY(-16%) scale(0.96, 1.06); } 30% { transform: translateY(0) scale(1); } 40%,80% { transform: translateX(-1%); } 45%,85% { transform: translateX(1%); } }
+@keyframes emote-shock-l { 0%,100% { transform: rotate(0); } 12%,85% { transform: rotate(165deg); } }
+@keyframes emote-shock-r { 0%,100% { transform: rotate(0); } 12%,85% { transform: rotate(-165deg); } }
+@keyframes emote-yawn-l { 0%,100% { transform: rotate(0); } 35%,75% { transform: rotate(175deg); } }
+@keyframes emote-yawn-r { 0%,100% { transform: rotate(0); } 35%,75% { transform: rotate(-175deg); } }
+@keyframes emote-yawn-body { 0%,100% { transform: scaleY(1) rotate(0); } 35%,75% { transform: scaleY(1.08) rotate(-6deg); } }
+@keyframes emote-collapse { 0% { transform: rotate(0); } 10% { transform: rotate(-8deg) scaleY(0.88); } 20% { transform: rotate(6deg) scaleY(0.92); } 40%,88% { transform: rotate(90deg) translateX(10%); } 100% { transform: rotate(0); } }
+@keyframes emote-collapse-l { 0%,100% { transform: rotate(0); } 10%,20% { transform: rotate(-70deg); } 40%,88% { transform: rotate(-150deg); } }
+@keyframes emote-collapse-r { 0%,100% { transform: rotate(0); } 10%,20% { transform: rotate(70deg); } 40%,88% { transform: rotate(30deg); } }
+@keyframes emote-float { 0% { opacity: 0; transform: translate(-50%, 20%) scale(0.6); } 15% { opacity: 1; transform: translate(-50%, 0) scale(1.1); } 80% { opacity: 1; transform: translate(-50%, -60%) scale(1); } 100% { opacity: 0; transform: translate(-50%, -90%) scale(0.9); } }
+.plaza-emote-wave .plaza-arm-r { animation: emote-wave-arm 0.45s ease-in-out infinite; }
+.plaza-emote-wave .plaza-torso { animation: emote-wave-body 0.9s ease-in-out infinite; }
+.plaza-emote-heart .plaza-arm-l { animation: emote-heart-l 3s ease-in-out both; }
+.plaza-emote-heart .plaza-arm-r { animation: emote-heart-r 3s ease-in-out both; }
+.plaza-emote-heart .plaza-torso { animation: emote-heart-body 3s ease-in-out both; }
+.plaza-emote-laugh .plaza-torso { animation: emote-laugh 3s ease-in-out both; }
+.plaza-emote-laugh .plaza-arm-l { animation: emote-laugh-l 3s ease-in-out both; }
+.plaza-emote-laugh .plaza-arm-r { animation: emote-laugh-r 3s ease-in-out both; }
+.plaza-emote-shock { animation: emote-jump 3s ease-out both; }
+.plaza-emote-shock .plaza-arm-l { animation: emote-shock-l 3s ease-out both; }
+.plaza-emote-shock .plaza-arm-r { animation: emote-shock-r 3s ease-out both; }
+.plaza-emote-yawn .plaza-torso { animation: emote-yawn-body 3s ease-in-out both; }
+.plaza-emote-yawn .plaza-arm-l { animation: emote-yawn-l 3s ease-in-out both; }
+.plaza-emote-yawn .plaza-arm-r { animation: emote-yawn-r 3s ease-in-out both; }
+.plaza-emote-collapse { animation: emote-collapse 4s ease-in-out both; }
+.plaza-emote-collapse .plaza-arm-l { animation: emote-collapse-l 4s ease-in-out both; }
+.plaza-emote-collapse .plaza-arm-r { animation: emote-collapse-r 4s ease-in-out both; }
+.plaza-emote-float { position: absolute; left: 50%; bottom: 100%; font-size: 2.2em; line-height: 1; pointer-events: none; animation: emote-float 2.4s ease-out infinite; }

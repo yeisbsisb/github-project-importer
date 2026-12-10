@@ -1,0 +1,5 @@
+[
+  {"capability":"code (plaza page, characters, emotes, camera, styles, images, UI components, lint setup, tests)","source":"github inabab436-cell/github-project-importer-e6d0db18","outcome":"migrate","status":"verified","next_action":"none"},
+  {"capability":"server-only Supabase helper (src/integrations/supabase/client.server.ts, src/lib/session.server.ts, db/lock_public_access.sql)","source":"github inabab436-cell/github-project-importer-e6d0db18","outcome":"copied as-is; not called by any page","status":"pending","next_action":"needs ORBIT_SB_URL, ORBIT_SB_ANON, ORBIT_SB_SERVICE secrets only once a feature uses it"},
+  {"capability":"schema / records / auth identities / storage / payments / email / public endpoints / schedules","source":"github inabab436-cell/github-project-importer-e6d0db18","outcome":"absent in source","status":"verified","next_action":"none"}
+]
