@@ -14,9 +14,6 @@ import landscape_notes_left from "@/assets/plaza/landscape/notes-left.webp";
 import landscape_notes_right from "@/assets/plaza/landscape/notes-right.webp";
 import landscape_note_far_left from "@/assets/plaza/landscape/note-far-left.webp";
 import landscape_note_far_right from "@/assets/plaza/landscape/note-far-right.webp";
-import landscape_elissa_white from "@/assets/plaza/landscape/elissa-white.webp";
-import landscape_elissa_blue from "@/assets/plaza/landscape/elissa-blue.webp";
-import landscape_elissa_red from "@/assets/plaza/landscape/elissa-red.webp";
 import landscape_lantern_1 from "@/assets/plaza/landscape/lantern-1.webp";
 import landscape_lantern_2 from "@/assets/plaza/landscape/lantern-2.webp";
 import landscape_lantern_3 from "@/assets/plaza/landscape/lantern-3.webp";
@@ -37,9 +34,6 @@ import portrait_wall from "@/assets/plaza/portrait/wall.webp";
 import portrait_horse from "@/assets/plaza/portrait/horse.webp";
 import portrait_notes_left from "@/assets/plaza/portrait/notes-left.webp";
 import portrait_notes_right from "@/assets/plaza/portrait/notes-right.webp";
-import portrait_elissa_white from "@/assets/plaza/portrait/elissa-white.webp";
-import portrait_elissa_blue from "@/assets/plaza/portrait/elissa-blue.webp";
-import portrait_elissa_red from "@/assets/plaza/portrait/elissa-red.webp";
 import portrait_lantern_1 from "@/assets/plaza/portrait/lantern-1.webp";
 import portrait_lantern_2 from "@/assets/plaza/portrait/lantern-2.webp";
 import portrait_lantern_3 from "@/assets/plaza/portrait/lantern-3.webp";
@@ -63,6 +57,8 @@ export type SceneLayer = {
   ph: number;
   /** Also drawn, mirrored, in the two side bays that widen the plaza (structure and fixtures only). */
   wings?: true;
+  /** Drawn in that one side bay only, never in the centre: keeps edge props at the outer ends of the world. */
+  only?: "left" | "right";
   /** Foreground: drawn in front of the characters (PlazaForeground), for depth. */
   front?: true;
 };
@@ -203,36 +199,6 @@ export const SCENES: Record<Orientation, Scene> = {
         ph: 103,
       },
       {
-        id: "elissa-white",
-        src: landscape_elissa_white,
-        x: 4.6875,
-        y: 32.1903,
-        w: 7.2656,
-        h: 33.8698,
-        pw: 186,
-        ph: 484,
-      },
-      {
-        id: "elissa-blue",
-        src: landscape_elissa_blue,
-        x: 23.3984,
-        y: 30.5108,
-        w: 8.6719,
-        h: 22.9531,
-        pw: 222,
-        ph: 328,
-      },
-      {
-        id: "elissa-red",
-        src: landscape_elissa_red,
-        x: 87.8906,
-        y: 32.8901,
-        w: 5.2344,
-        h: 31.2106,
-        pw: 134,
-        ph: 446,
-      },
-      {
         id: "lantern-1",
         src: landscape_lantern_1,
         x: 11.9531,
@@ -330,6 +296,7 @@ export const SCENES: Record<Orientation, Scene> = {
         pw: 640,
         ph: 328,
         wings: true,
+        only: "right",
         front: true,
       },
       {
@@ -342,6 +309,7 @@ export const SCENES: Record<Orientation, Scene> = {
         pw: 640,
         ph: 258,
         wings: true,
+        only: "left",
         front: true,
       },
     ],
@@ -456,36 +424,6 @@ export const SCENES: Record<Orientation, Scene> = {
         ph: 93,
       },
       {
-        id: "elissa-white",
-        src: portrait_elissa_white,
-        x: 0.0,
-        y: 17.6357,
-        w: 6.6667,
-        h: 13.2171,
-        pw: 96,
-        ph: 341,
-      },
-      {
-        id: "elissa-blue",
-        src: portrait_elissa_blue,
-        x: 18.75,
-        y: 17.0155,
-        w: 10.8333,
-        h: 9.2248,
-        pw: 156,
-        ph: 238,
-      },
-      {
-        id: "elissa-red",
-        src: portrait_elissa_red,
-        x: 93.75,
-        y: 17.907,
-        w: 6.25,
-        h: 12.4806,
-        pw: 90,
-        ph: 322,
-      },
-      {
         id: "lantern-1",
         src: portrait_lantern_1,
         x: 5.625,
@@ -583,6 +521,7 @@ export const SCENES: Record<Orientation, Scene> = {
         pw: 640,
         ph: 328,
         wings: true,
+        only: "right",
         front: true,
       },
       {
@@ -595,6 +534,7 @@ export const SCENES: Record<Orientation, Scene> = {
         pw: 640,
         ph: 258,
         wings: true,
+        only: "left",
         front: true,
       },
     ],

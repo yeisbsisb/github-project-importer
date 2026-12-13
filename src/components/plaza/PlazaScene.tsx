@@ -81,15 +81,15 @@ function Stage({
   return (
     <div className={`plaza-stage ${show}`} data-orientation={orientation}>
       <div className="plaza-bay plaza-bay-left" data-bay="left">
-        <Layers layers={wings} />
+        <Layers layers={wings.filter((l) => l.only !== "right")} />
         {lines}
       </div>
       <div className="plaza-bay plaza-bay-right" data-bay="right">
-        <Layers layers={wings} />
+        <Layers layers={wings.filter((l) => l.only !== "left")} />
         {lines}
       </div>
       <div className="plaza-bay" data-bay="centre">
-        <Layers layers={layers} />
+        <Layers layers={layers.filter((l) => l.only === undefined)} />
       </div>
     </div>
   );

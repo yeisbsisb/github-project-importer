@@ -3,3 +3,4 @@
 
 - Foreground: layers flagged `front` in sceneLayers.ts are drawn by PlazaForeground (#foreground-layer, inside #camera, above every character). Why: props in front of the crowd give the world depth and must still move with the camera.
 - World art: sky, sea and wall are cut from src/assets/plaza/source/world-album-<orientation>.jpg; decorations are cutouts with clean alpha (no baked wall pixels). Why: the wall can be repainted again without halos around the decorations.
+- Edge props: a `front` prop that belongs at the outer ends of the world carries `only: "left" | "right"` in sceneLayers.ts, so it is drawn in that side bay alone and never in the centre bay or at the bay seams. Why: the user had the grass in the middle of the plaza removed.
