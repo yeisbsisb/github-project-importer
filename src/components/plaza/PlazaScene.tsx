@@ -1,7 +1,22 @@
-import type { ReactElement } from "react";
+import type { CSSProperties, ReactElement } from "react";
 import { SCENES } from "./sceneLayers";
 import type { Orientation, SceneLayer } from "./sceneLayers";
 import { FLOOR_LINES, floorLinePath } from "./floorLines";
+
+function layerStyle(l: SceneLayer): CSSProperties {
+  const style: CSSProperties = {
+    left: `${l.x}%`,
+    top: `${l.y}%`,
+    width: `${l.w}%`,
+    height: `${l.h}%`,
+  };
+  if (l.sway !== undefined) {
+    // Each curtain keeps its own pace and starts mid-swing, so they never move in step.
+    style.animationDuration = `${l.sway.seconds}s`;
+    style.animationDelay = `${-l.sway.seconds * 0.37}s`;
+  }
+  return style;
+}
 
 function Layers({ layers }: { layers: Array<SceneLayer> }): ReactElement {
   return (
@@ -17,8 +32,10 @@ function Layers({ layers }: { layers: Array<SceneLayer> }): ReactElement {
           decoding="async"
           width={l.pw}
           height={l.ph}
-          className={`plaza-layer ${l.id === "stars" ? "plaza-stars" : ""}`}
-          style={{ left: `${l.x}%`, top: `${l.y}%`, width: `${l.w}%`, height: `${l.h}%` }}
+          className={`plaza-layer ${l.id === "stars" ? "plaza-stars" : ""} ${
+            l.sway === undefined ? "" : `plaza-sway plaza-sway-${l.sway.pin}`
+          }`}
+          style={layerStyle(l)}
         />
       ))}
     </>
@@ -104,7 +121,7 @@ export function PlazaScene(): ReactElement {
   );
 }
 
-// Foreground props (dunes, grass) drawn over the characters so the plaza has depth.
+// Foreground props (layers flagged `front`) drawn over the characters so the plaza has depth.
 export function PlazaForeground(): ReactElement {
   return (
     <div id="foreground-layer" aria-hidden="true" className="plaza-foreground absolute inset-0">

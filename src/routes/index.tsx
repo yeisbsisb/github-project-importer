@@ -106,7 +106,7 @@ function Index() {
             />
           ))}
         </div>
-        {/* Foreground layer: dunes and grass in front of the characters */}
+        {/* Foreground layer: props in front of the characters */}
         <PlazaForeground />
       </div>
       <div id="ui-layer" className="pointer-events-none absolute inset-0">

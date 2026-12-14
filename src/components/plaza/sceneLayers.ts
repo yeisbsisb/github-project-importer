@@ -1,5 +1,6 @@
 // Plaza artwork, taken apart: one entry per layer, listed bottom to top.
-// The world is the album's beach at dusk: sky, sea and wall are cut from source/world-album-<orientation>.jpg.
+// The world is the album's beach at dusk: sky, sea and wall are cut from source/world-album-<orientation>-bare.jpg
+// (no curtains); each curtain is its own layer, lifted from source/world-album-<orientation>.jpg.
 // x / y / w / h are % of the stage, so every layer can be moved, resized, swapped or hidden on its own.
 
 import landscape_sky from "@/assets/plaza/landscape/sky.webp";
@@ -9,6 +10,10 @@ import landscape_moon from "@/assets/plaza/landscape/moon.webp";
 import landscape_floor from "@/assets/plaza/landscape/floor.webp";
 import landscape_circle from "@/assets/plaza/landscape/circle.webp";
 import landscape_wall from "@/assets/plaza/landscape/wall.webp";
+import landscape_curtain_1 from "@/assets/plaza/landscape/curtain-1.webp";
+import landscape_curtain_2 from "@/assets/plaza/landscape/curtain-2.webp";
+import landscape_curtain_3 from "@/assets/plaza/landscape/curtain-3.webp";
+import landscape_curtain_4 from "@/assets/plaza/landscape/curtain-4.webp";
 import landscape_horse from "@/assets/plaza/landscape/horse.webp";
 import landscape_notes_left from "@/assets/plaza/landscape/notes-left.webp";
 import landscape_notes_right from "@/assets/plaza/landscape/notes-right.webp";
@@ -22,8 +27,6 @@ import landscape_pearl_1 from "@/assets/plaza/landscape/pearl-1.webp";
 import landscape_pearl_2 from "@/assets/plaza/landscape/pearl-2.webp";
 import landscape_pearl_3 from "@/assets/plaza/landscape/pearl-3.webp";
 import landscape_pearl_4 from "@/assets/plaza/landscape/pearl-4.webp";
-import landscape_dune_left from "@/assets/plaza/landscape/dune-left.webp";
-import landscape_dune_right from "@/assets/plaza/landscape/dune-right.webp";
 import portrait_sky from "@/assets/plaza/portrait/sky.webp";
 import portrait_sky_upper from "@/assets/plaza/portrait/sky-upper.webp";
 import portrait_stars from "@/assets/plaza/portrait/stars.webp";
@@ -31,6 +34,10 @@ import portrait_moon from "@/assets/plaza/portrait/moon.webp";
 import portrait_floor from "@/assets/plaza/portrait/floor.webp";
 import portrait_circle from "@/assets/plaza/portrait/circle.webp";
 import portrait_wall from "@/assets/plaza/portrait/wall.webp";
+import portrait_curtain_1 from "@/assets/plaza/portrait/curtain-1.webp";
+import portrait_curtain_2 from "@/assets/plaza/portrait/curtain-2.webp";
+import portrait_curtain_3 from "@/assets/plaza/portrait/curtain-3.webp";
+import portrait_curtain_4 from "@/assets/plaza/portrait/curtain-4.webp";
 import portrait_horse from "@/assets/plaza/portrait/horse.webp";
 import portrait_notes_left from "@/assets/plaza/portrait/notes-left.webp";
 import portrait_notes_right from "@/assets/plaza/portrait/notes-right.webp";
@@ -42,8 +49,6 @@ import portrait_pearl_1 from "@/assets/plaza/portrait/pearl-1.webp";
 import portrait_pearl_2 from "@/assets/plaza/portrait/pearl-2.webp";
 import portrait_pearl_3 from "@/assets/plaza/portrait/pearl-3.webp";
 import portrait_pearl_4 from "@/assets/plaza/portrait/pearl-4.webp";
-import portrait_dune_left from "@/assets/plaza/portrait/dune-left.webp";
-import portrait_dune_right from "@/assets/plaza/portrait/dune-right.webp";
 
 export type SceneLayer = {
   id: string;
@@ -59,6 +64,11 @@ export type SceneLayer = {
   wings?: true;
   /** Drawn in that one side bay only, never in the centre: keeps edge props at the outer ends of the world. */
   only?: "left" | "right";
+  /**
+   * Cloth that moves in the wind (plaza-sway-<pin> in src/styles.css). `pin` is the side that stays put:
+   * "top" for a swag hung between two columns, "left" / "right" for cloth cut by that edge of the stage.
+   */
+  sway?: { pin: "top" | "left" | "right"; seconds: number };
   /** Foreground: drawn in front of the characters (PlazaForeground), for depth. */
   front?: true;
 };
@@ -147,6 +157,54 @@ export const SCENES: Record<Orientation, Scene> = {
         pw: 2560,
         ph: 1073,
         wings: true,
+      },
+      {
+        id: "curtain-1",
+        src: landscape_curtain_1,
+        x: 0.0,
+        y: 19.1742,
+        w: 12.7734,
+        h: 39.7481,
+        pw: 327,
+        ph: 568,
+        wings: true,
+        sway: { pin: "left", seconds: 7 },
+      },
+      {
+        id: "curtain-2",
+        src: landscape_curtain_2,
+        x: 15.7422,
+        y: 16.1652,
+        w: 19.4531,
+        h: 26.9419,
+        pw: 498,
+        ph: 385,
+        wings: true,
+        sway: { pin: "top", seconds: 6 },
+      },
+      {
+        id: "curtain-3",
+        src: landscape_curtain_3,
+        x: 65.0,
+        y: 16.2351,
+        w: 19.2578,
+        h: 25.1924,
+        pw: 493,
+        ph: 360,
+        wings: true,
+        sway: { pin: "top", seconds: 6.8 },
+      },
+      {
+        id: "curtain-4",
+        src: landscape_curtain_4,
+        x: 82.7344,
+        y: 19.1742,
+        w: 17.2656,
+        h: 38.6984,
+        pw: 442,
+        ph: 553,
+        wings: true,
+        sway: { pin: "right", seconds: 7.6 },
       },
       {
         id: "horse",
@@ -286,32 +344,6 @@ export const SCENES: Record<Orientation, Scene> = {
         ph: 194,
         wings: true,
       },
-      {
-        id: "dune-left",
-        src: landscape_dune_left,
-        x: 1,
-        y: 81.6375,
-        w: 20,
-        h: 18.3625,
-        pw: 640,
-        ph: 328,
-        wings: true,
-        only: "right",
-        front: true,
-      },
-      {
-        id: "dune-right",
-        src: landscape_dune_right,
-        x: 79,
-        y: 85.5563,
-        w: 20,
-        h: 14.4437,
-        pw: 640,
-        ph: 258,
-        wings: true,
-        only: "left",
-        front: true,
-      },
     ],
   },
   portrait: {
@@ -392,6 +424,54 @@ export const SCENES: Record<Orientation, Scene> = {
         pw: 1440,
         ph: 970,
         wings: true,
+      },
+      {
+        id: "curtain-1",
+        src: portrait_curtain_1,
+        x: 0.0,
+        y: 12.6744,
+        w: 7.0833,
+        h: 15.2713,
+        pw: 102,
+        ph: 394,
+        wings: true,
+        sway: { pin: "left", seconds: 7 },
+      },
+      {
+        id: "curtain-2",
+        src: portrait_curtain_2,
+        x: 9.4444,
+        y: 11.4729,
+        w: 33.125,
+        h: 14.5736,
+        pw: 477,
+        ph: 376,
+        wings: true,
+        sway: { pin: "top", seconds: 6 },
+      },
+      {
+        id: "curtain-3",
+        src: portrait_curtain_3,
+        x: 56.6667,
+        y: 11.4341,
+        w: 33.9583,
+        h: 14.6124,
+        pw: 489,
+        ph: 377,
+        wings: true,
+        sway: { pin: "top", seconds: 6.8 },
+      },
+      {
+        id: "curtain-4",
+        src: portrait_curtain_4,
+        x: 87.7778,
+        y: 12.6744,
+        w: 12.2222,
+        h: 15.9302,
+        pw: 176,
+        ph: 411,
+        wings: true,
+        sway: { pin: "right", seconds: 7.6 },
       },
       {
         id: "horse",
@@ -510,32 +590,6 @@ export const SCENES: Record<Orientation, Scene> = {
         pw: 136,
         ph: 134,
         wings: true,
-      },
-      {
-        id: "dune-left",
-        src: portrait_dune_left,
-        x: 0,
-        y: 89.7023,
-        w: 36,
-        h: 10.2977,
-        pw: 640,
-        ph: 328,
-        wings: true,
-        only: "right",
-        front: true,
-      },
-      {
-        id: "dune-right",
-        src: portrait_dune_right,
-        x: 64,
-        y: 91.9,
-        w: 36,
-        h: 8.1,
-        pw: 640,
-        ph: 258,
-        wings: true,
-        only: "left",
-        front: true,
       },
     ],
   },
